@@ -16,6 +16,8 @@ RUN pip install --upgrade pip
 
 RUN pip install --no-cache-dir -r requirements.txt
 
+RUN python -c "from transformers import pipeline; pipeline('image-classification', model='trpakov/vit-face-expression', device=-1)"
+
 COPY . .
 
 EXPOSE 8501
